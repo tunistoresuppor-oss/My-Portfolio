@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adem — Graphic Designer Portfolio</title>
+  <meta name="description" content="Creative graphic design portfolio by Adem" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== THEME VARIABLES ========== */
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0ea5a4;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111827;
+      --text: #e2e8f0;
+      --muted: #9ca3af;
+      --accent: #34d399;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ========== BASE STYLES ========== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.4s, color 0.4s;
+      padding: 24px;
+    }
+    img { display: block; width: 100%; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ========== NAVBAR ========== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    nav a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .theme-toggle {
+      margin-left: 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .theme-toggle:hover {
+      transform: scale(1.05);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      display: grid;
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    .hero-content {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+    .hero-content:hover { transform: translateY(-4px); }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 14px;
+      background-image: url('https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=600');
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 1.7rem; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 1rem; }
+    .btns { margin-top: 18px; display: flex; gap: 14px; }
+    .btn {
+      background: var(--accent);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, background 0.3s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid var(--muted);
+      color: var(--text);
+    }
+
+    /* ========== SECTIONS ========== */
+    section { margin-bottom: 60px; }
+    h2.section-title {
+      margin-bottom: 18px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      position: relative;
+    }
+    h2.section-title::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      margin: 10px auto 0;
+      border-radius: 3px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-4px); }
+
+    /* ========== PORTFOLIO GRID ========== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .project {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--surface);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .project:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+    /* Fixed image sizing for portfolio */
+    .project img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .project .info {
+      padding: 16px;
+    }
+    .project h3 {
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+    .project p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ========== IMAGE MODAL ========== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+    .modal img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .modal-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .modal-nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .modal-prev {
+      left: 20px;
+    }
+    .modal-next {
+      right: 20px;
+    }
+    .modal-info {
+      position: absolute;
+      bottom: -50px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: white;
+      padding: 10px;
+    }
+    .modal-info h3 {
+      margin-bottom: 5px;
+      font-size: 1.2rem;
+    }
+    .modal-info p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+    }
+
+    /* ========== CONTACT ========== */
+    #contact p {
+      font-size: 1.05rem;
+    }
+    #contact a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    #contact a:hover {
+      color: #60a5fa;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--surface);
+    }
+
+    @media (min-width: 700px) {
+      .hero { grid-template-columns: 2fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- NAV -->
+    <header>
+      <div class="brand">
+        <div class="logo">AD</div>
+        <span>Adem Design</span>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#work">Portfolio</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="avatar"></div>
+        <div>
+          <h1>Hello, I'm Adem — Creative Graphic Designer</h1>
+          <p>I craft brand identities, visuals, and digital content with a modern and professional touch.</p>
+          <div class="btns">
+            <a href="#work" class="btn">See My Work</a>
+            <a href="#contact" class="btn secondary">Contact Me</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <strong>Experience:</strong> 3 years<br>
+        <strong>Tools:</strong> Photoshop , canva pro<br>
+        <strong>Languages:</strong> English, French, Arabic
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <div class="card">
+        <p>I'm a passionate graphic designer specializing in brand design, digital marketing, and creative layouts. My mission is to turn ideas into stunning visuals that connect brands with their audience through creativity and precision.</p>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="work">
+      <h2 class="section-title">My Portfolio</h2>
+      <div class="grid">
+        <div class="project" data-index="0">
+          <img src="https://export-download.canva.com/Q6BAk/DAG3opQ6BAk/25/0/0001-7873901436577531647.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20251102%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251102T235525Z&X-Amz-Expires=46025&X-Amz-Signature=3567bfb42a23d5ba61de3e0ec3b34ca12a0e647d7e01c9d314ba1d62ca2b7ceb&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%2700%2520000%2520000%2520-%252000%2520000%2520000.png&response-expires=Mon%2C%2003%20Nov%202025%2012%3A42%3A30%20GMT" alt="Project 1">
+          <div class="info">
+            <h3>Gym Poster</h3>
+          </div>
+        </div>
+        <div class="project" data-index="1">
+          <img src="https://export-download.canva.com/8cOGs/DAGx8n8cOGs/5/0/0001-2569786998514141546.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20251103%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251103T054805Z&X-Amz-Expires=44115&X-Amz-Signature=a93d15367f9897751ef6f8562c80d3226e0dde126b427c073e42fd061aab0ebe&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27www.betwie24.com.png&response-expires=Mon%2C%2003%20Nov%202025%2018%3A03%3A20%20GMT" alt="Project 2">
+          <div class="info">
+            <h3>Tunisstars Poster</h3>
+          </div>
+        </div>
+        <div class="project" data-index="2">
+          <img src="https://export-download.canva.com/TBxlM/DAGxx5TBxlM/30/0/0001-8963772566912865350.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20251103%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251103T054111Z&X-Amz-Expires=44694&X-Amz-Signature=2f9168243f382e3999ecd58ae085cb774e22c1f9370f56101f0346cc0d7e975c&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27%25D8%25A7%25D9%2584%25D8%25A7%25D9%258A%25D8%25AF%25D8%25A7%25D8%25B9%2520%25D9%2585%25D8%25AA%25D9%2588%25D9%2581%25D8%25B1%2520%25D8%25A7%25D9%2584%25D8%25A7%25D9%2586.png&response-expires=Mon%2C%2003%20Nov%202025%2018%3A06%3A05%20GMT" alt="Project 3">
+          <div class="info">
+            <h3>Betwie Poster</h3>
+          </div>
+        </div>
+        <div class="project" data-index="3">
+          <img src="https://export-download.canva.com/alz78/DAGx8Walz78/7/0/0001-7364994700679909426.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20251102%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251102T193148Z&X-Amz-Expires=81134&X-Amz-Signature=536b402c796f75616a8133bbbce788f6ba2a7b7e05774044709f240cdaa1ebc3&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27Design%2520sans%2520titre.png&response-expires=Mon%2C%2003%20Nov%202025%2018%3A04%3A02%20GMT" alt="Project 4">
+          <div class="info">
+            <h3>Tunisstars Poster</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGE MODAL -->
+    <div class="modal" id="imageModal">
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <button class="modal-nav modal-prev" id="modalPrev">&#10094;</button>
+        <img id="modalImage" src="" alt="">
+        <button class="modal-nav modal-next" id="modalNext">&#10095;</button>
+        <div class="modal-info">
+          <h3 id="modalTitle"></h3>
+          <p id="modalDescription"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="card" style="text-align:center;">
+        <p>You can reach me directly on:</p>
+        <p style="margin-top:10px;">
+          📱 <strong>WhatsApp:</strong> 
+          <a href="https://wa.me/21693257641" target="_blank">+216 93 257 641</a>
+        </p>
+        <p style="margin-top:5px;">
+          📧 <strong>Email:</strong> 
+          <a href="mailto:ademfordesign@gmail.com">ademfordesign@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Adem Design — All Rights Reserved.
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle functionality
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
+
+    function updateButton() {
+      const dark = html.getAttribute('data-theme') === 'dark';
+      toggleBtn.textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+    updateButton();
+
+    toggleBtn.addEventListener('click', () => {
+      const dark = html.getAttribute('data-theme') === 'dark';
+      if (dark) {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateButton();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Image Modal functionality
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalClose = document.getElementById('modalClose');
+    const modalPrev = document.getElementById('modalPrev');
+    const modalNext = document.getElementById('modalNext');
+    const projects = document.querySelectorAll('.project');
+
+    // Portfolio data
+    const portfolioData = [
+      {
+        image: "https://export-download.canva.com/Q6BAk/DAG3opQ6BAk/25/0/0001-7873901436577531647.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20251102%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251102T235525Z&X-Amz-Expires=46025&X-Amz-Signature=3567bfb42a23d5ba61de3e0ec3b34ca12a0e647d7e01c9d314ba1d62ca2b7ceb&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%2700%2520000%2520000%2520-%252000%2520000%2520000.png&response-expires=Mon%2C%2003%20Nov%202025%2012%3A42%3A30%20GMT",
+        title: "Gym Poster"
+      },
+      {
+        image: "https://export-download.canva.com/8cOGs/DAGx8n8cOGs/5/0/0001-2569786998514141546.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20251103%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251103T054805Z&X-Amz-Expires=44115&X-Amz-Signature=a93d15367f9897751ef6f8562c80d3226e0dde126b427c073e42fd061aab0ebe&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27www.betwie24.com.png&response-expires=Mon%2C%2003%20Nov%202025%2018%3A03%3A20%20GMT",
+        title: "Tunisstars Poster"
+      },
+      {
+        image: "https://export-download.canva.com/TBxlM/DAGxx5TBxlM/30/0/0001-8963772566912865350.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20251103%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251103T054111Z&X-Amz-Expires=44694&X-Amz-Signature=2f9168243f382e3999ecd58ae085cb774e22c1f9370f56101f0346cc0d7e975c&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27%25D8%25A7%25D9%2584%25D8%25A7%25D9%258A%25D8%25AF%25D8%25A7%25D8%25B9%2520%25D9%2585%25D8%25AA%25D9%2588%25D9%2581%25D8%25B1%2520%25D8%25A7%25D9%2584%25D8%25A7%25D9%2586.png&response-expires=Mon%2C%2003%20Nov%202025%2018%3A06%3A05%20GMT",
+        title: "Betwie Poster"
+      },
+      {
+        image: "https://export-download.canva.com/alz78/DAGx8Walz78/7/0/0001-7364994700679909426.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20251102%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251102T193148Z&X-Amz-Expires=81134&X-Amz-Signature=536b402c796f75616a8133bbbce788f6ba2a7b7e05774044709f240cdaa1ebc3&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27Design%2520sans%2520titre.png&response-expires=Mon%2C%2003%20Nov%202025%2018%3A04%3A02%20GMT",
+        title: "Tunisstars Poster"
+      }
+    ];
+
+    let currentIndex = 0;
+
+    // Open modal when clicking on a project
+    projects.forEach(project => {
+      project.addEventListener('click', () => {
+        currentIndex = parseInt(project.getAttribute('data-index'));
+        updateModal();
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling
+      });
+    });
+
+    // Close modal
+    modalClose.addEventListener('click', () => {
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto'; // Re-enable scrolling
+    });
+
+    // Close modal when clicking outside the image
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    // Navigate between images
+    modalPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex - 1 + portfolioData.length) % portfolioData.length;
+      updateModal();
+    });
+
+    modalNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex + 1) % portfolioData.length;
+      updateModal();
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('active')) return;
+      
+      if (e.key === 'Escape') {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      } else if (e.key === 'ArrowLeft') {
+        currentIndex = (currentIndex - 1 + portfolioData.length) % portfolioData.length;
+        updateModal();
+      } else if (e.key === 'ArrowRight') {
+        currentIndex = (currentIndex + 1) % portfolioData.length;
+        updateModal();
+      }
+    });
+
+    // Update modal content
+    function updateModal() {
+      const item = portfolioData[currentIndex];
+      modalImage.src = item.image;
+      modalImage.alt = item.title;
+      modalTitle.textContent = item.title;
+      modalDescription.textContent = item.description;
+    }
+  </script>
+</body>
+</html>
